@@ -1,0 +1,87 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Lab9.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="800"
+        x:Class="Lab9.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Wniosek o egzamin komisyjny - Lab 9">
+
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30" Spacing="15">
+            <TextBlock Text="WNIOSEK O PRZEPROWADZENIE EGZAMINU KOMISYJNEGO" 
+                       HorizontalAlignment="Center" 
+                       FontSize="18" 
+                       FontWeight="Bold"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto">
+                <TextBox Grid.Row="0" Grid.Column="0" Margin="5" Watermark="Miejscowosc" Text="{Binding City}"/>
+                <DatePicker Grid.Row="0" Grid.Column="1" Margin="5" SelectedDate="{Binding RequestDate}"/>
+                <TextBox Grid.Row="1" Grid.Column="0" Margin="5" Watermark="Numer albumu" Text="{Binding AlbumNumber}"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Margin="5" Watermark="Nazwisko i imie" Text="{Binding StudentName}"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*, *, *" RowDefinitions="Auto, Auto">
+                <TextBox Grid.Row="0" Grid.Column="0" Margin="5" Watermark="Semestr" Text="{Binding Semester}"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Margin="5" Watermark="Rok studiow" Text="{Binding StudyYear}"/>
+                <TextBox Grid.Row="0" Grid.Column="2" Margin="5" Watermark="Kierunek" Text="{Binding FieldOfStudy}"/>
+                <TextBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="5" Watermark="Stopien studiow" Text="{Binding Degree}"/>
+            </Grid>
+
+            <Separator Background="Gray" Height="1" Margin="0,10"/>
+
+            <TextBox Watermark="Przedmiot" Text="{Binding SubjectName}"/>
+            <Grid ColumnDefinitions="Auto, *">
+                <TextBox Grid.Column="0" Width="110" Watermark="Punkty ECTS" Text="{Binding EctsPoints}"/>
+                <TextBox Grid.Column="1" Margin="10,0,0,0" Watermark="Prowadzacy" Text="{Binding ProfessorName}"/>
+            </Grid>
+
+            <TextBlock Text="Uzasadnienie wniosku:" FontWeight="SemiBold"/>
+            <TextBox Height="100" 
+                     AcceptsReturn="True" 
+                     TextWrapping="Wrap" 
+                     Watermark="Wpisz uzasadnienie..." 
+                     Text="{Binding Justification}"/>
+
+            <Separator Background="Gray" Height="1" Margin="0,10"/>
+
+            <TextBlock Text="DECYZJA" FontWeight="Bold"/>
+            <CheckBox Content="Wyrazam zgode" IsChecked="{Binding IsApproved}"/>
+            <TextBox Watermark="Sklad komisji" Text="{Binding CommitteeMembers}"/>
+            
+            <StackPanel Spacing="5">
+                <TextBlock Text="Data decyzji:" FontSize="12" Foreground="Gray"/>
+                <DatePicker SelectedDate="{Binding DecisionDate}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20" Margin="0,20,0,0">
+                <Button Content="Zapisz do bazy" 
+                        Command="{Binding SaveCommand}" 
+                        Background="Green" 
+                        Foreground="White" 
+                        Padding="15,8"/>
+                <Button Content="Odczytaj poprzednie" 
+                        Command="{Binding ReadCommand}" 
+                        Background="Gray" 
+                        Foreground="White" 
+                        Padding="15,8"/>
+            </StackPanel>
+            
+            <TextBlock Text="{Binding StatusMessage}" 
+                       Foreground="Gray" 
+                       HorizontalAlignment="Center" 
+                       FontStyle="Italic"
+                       Margin="0,10,0,0"/>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
